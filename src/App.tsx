@@ -1,0 +1,170 @@
+import { useState, useCallback, useMemo } from 'react';
+import type { Algorithm, SortStep } from './types';
+import { useArray } from './hooks/useArray';
+import { useSort } from './hooks/useSort';
+import Visualizer from './components/Visualizer';
+import Controls from './components/Controls';
+import AlgorithmSelector from './components/AlgorithmSelector';
+import ArrayGenerator from './components/ArrayGenerator';
+import Legend from './components/Legend';
+import StepInfo from './components/StepInfo';
+
+const getStepText = (arr: number[], step: SortStep): string => {
+  switch (step.type) {
+    case 'compare': {
+      const [i, j] = step.indices;
+      return `Comparing ${arr[i]} and ${arr[j]}...`;
+    }
+    case 'swap': {
+      return `${arr[step.indices[1]]} is smaller — let's swap them! 🔄`;
+    }
+    case 'sorted':
+      return `✅ ${arr[step.index]} is now in its final position!`;
+    case 'done':
+      return '🎉 Sorting complete!';
+  }
+};
+
+export default function App() {
+  const { array, arraySize, setArray, regenerate, updateSize, generateArray } = useArray(20);
+  const {
+    steps,
+    currentStep,
+    isPlaying,
+    speed,
+    setSpeed,
+    isRunning,
+    play,
+    pause,
+    stepForward,
+    stepBack,
+    runSort,
+  } = useSort();
+
+  const [algorithm, setAlgorithm] = useState<Algorithm>('bubble');
+
+  const handleAlgorithmChange = useCallback(
+    (newAlgorithm: Algorithm) => {
+      pause();
+      setAlgorithm(newAlgorithm);
+      runSort(newAlgorithm, array);
+    },
+    [pause, runSort, array]
+  );
+
+  const handleGenerate = useCallback(() => {
+    pause();
+    // Generate the new array synchronously first
+    const newArr = generateArray(arraySize);
+    setArray(newArr);
+    // Now run sort with the new array (passed directly, no stale closure)
+    runSort(algorithm, newArr);
+  }, [pause, regenerate, runSort, algorithm, generateArray, arraySize]);
+
+  const handleSizeChange = useCallback(
+    (size: number) => {
+      pause();
+      updateSize(size);
+    },
+    [pause, updateSize]
+  );
+
+  const stepInfoText = useMemo(() => {
+    if (currentStep < 0 || currentStep >= steps.length) {
+      return 'Press Play to start! ▶️';
+    }
+    const step = steps[currentStep];
+    // Use the array from the step for accurate value references
+    const stepArray = step.array ?? array;
+    return getStepText(stepArray, step);
+  }, [currentStep, steps, array]);
+
+  return (
+    <div style={styles.app}>
+      <h1 style={styles.title}>🎓 Sorting Algorithm Visualizer</h1>
+      <p style={styles.subtitle}>Watch how computers sort numbers — step by step!</p>
+
+      {/* Algorithm selector */}
+      <AlgorithmSelector
+        algorithm={algorithm}
+        onAlgorithmChange={handleAlgorithmChange}
+        disabled={isRunning}
+      />
+
+      {/* Array controls */}
+      <ArrayGenerator
+        arraySize={arraySize}
+        onSizeChange={handleSizeChange}
+        onGenerate={handleGenerate}
+        disabled={isRunning}
+      />
+
+      {/* Visualization */}
+      <Visualizer array={array} currentStep={currentStep} steps={steps} />
+
+      {/* Step info */}
+      <StepInfo text={stepInfoText} stepCount={steps.length} currentStep={currentStep} />
+
+      {/* Controls */}
+      <Controls
+        isPlaying={isPlaying}
+        isRunning={isRunning}
+        onPlay={play}
+        onPause={pause}
+        onStepForward={stepForward}
+        onStepBack={stepBack}
+        speed={speed}
+        onSpeedChange={setSpeed}
+      />
+
+      {/* Legend */}
+      <Legend />
+
+      {/* Bubble Sort explanation */}
+      <div style={styles.explanation}>
+        <h3 style={{ margin: '0 0 8px 0', color: '#F5A623' }}>🫧 How Bubble Sort Works:</h3>
+        <p style={{ margin: 0, color: '#aaa', lineHeight: '1.6' }}>
+          Imagine bubbles in a glass of soda — the biggest bubbles float to the top!{' '}
+          Bubble Sort compares two neighbors at a time and swaps them if they&apos;re in the wrong order.{' '}
+          After each round, the biggest unsorted number &quot;bubbles up&quot; to its correct position.{' '}
+          It keeps repeating until everything is in order!
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const styles: Record<string, React.CSSProperties> = {
+  app: {
+    minHeight: '100vh',
+    backgroundColor: '#0A0A1A',
+    color: 'white',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    padding: '30px 20px',
+    fontFamily:
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  },
+  title: {
+    fontSize: '2rem',
+    margin: '0 0 4px 0',
+    background: 'linear-gradient(135deg, #6C5CE7, #F5A623)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+  subtitle: {
+    color: '#888',
+    margin: '0 0 20px 0',
+    fontSize: '1rem',
+  },
+  explanation: {
+    backgroundColor: '#16213E',
+    padding: '16px 24px',
+    borderRadius: '10px',
+    marginTop: '20px',
+    maxWidth: '600px',
+    width: '100%',
+    border: '1px solid #0F3460',
+  },
+};
