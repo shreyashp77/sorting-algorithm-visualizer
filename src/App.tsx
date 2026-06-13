@@ -127,15 +127,38 @@ export default function App() {
       {/* Legend */}
       <Legend />
 
-      {/* Bubble Sort explanation */}
+      {/* Algorithm explanation */}
       <div style={styles.explanation}>
-        <h3 style={{ margin: '0 0 8px 0', color: '#F5A623' }}>🫧 How Bubble Sort Works:</h3>
-        <p style={{ margin: 0, color: '#aaa', lineHeight: '1.6' }}>
-          Imagine bubbles in a glass of soda — the biggest bubbles float to the top!{' '}
-          Bubble Sort compares two neighbors at a time and swaps them if they&apos;re in the wrong order.{' '}
-          After each round, the biggest unsorted number &quot;bubbles up&quot; to its correct position.{' '}
-          It keeps repeating until everything is in order!
-        </p>
+        {algorithm === 'bubble' && (
+          <>
+            <h3 style={{ margin: '0 0 8px 0', color: '#F5A623' }}>🫧 How Bubble Sort Works:</h3>
+            <p style={{ margin: 0, color: '#aaa', lineHeight: '1.6' }}>
+              Imagine bubbles in a glass of soda — the biggest bubbles float to the top!{' '}
+              Bubble Sort compares two neighbors at a time and swaps them if they&apos;re in the wrong order.{' '}
+              After each round, the biggest unsorted number &quot;bubbles up&quot; to its correct position.{' '}
+              It keeps repeating until everything is in order!
+            </p>
+          </>
+        )}
+        {algorithm === 'selection' && (
+          <>
+            <h3 style={{ margin: '0 0 8px 0', color: '#F5A623' }}>🔍 How Selection Sort Works:</h3>
+            <p style={{ margin: 0, color: '#aaa', lineHeight: '1.6' }}>
+              Imagine you have a hand of playing cards! Selection Sort looks through all the unsorted numbers,{' '}
+              finds the smallest one, and puts it in the first spot. Then it finds the next smallest and puts it
+              in the second spot. It keeps going until everything is in order!
+            </p>
+          </>
+        )}
+        {algorithm === 'insertion' && (
+          <>
+            <h3 style={{ margin: '0 0 8px 0', color: '#F5A623' }}>🃏 How Insertion Sort Works:</h3>
+            <p style={{ margin: 0, color: '#aaa', lineHeight: '1.6' }}>
+              Think of sorting a deck of cards! Insertion Sort takes one card at a time and slides it into the
+              correct position among the cards you&apos;ve already sorted. It builds the sorted list one piece at a time!
+            </p>
+          </>
+        )}
       </div>
     </div>
   );

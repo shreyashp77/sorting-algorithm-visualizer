@@ -1,6 +1,8 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import type { SortStep, Algorithm } from '../types';
 import { bubbleSort } from '../algorithms/bubbleSort';
+import { selectionSort } from '../algorithms/selectionSort';
+import { insertionSort } from '../algorithms/insertionSort';
 
 export function useSort() {
   const [steps, setSteps] = useState<SortStep[]>([]);
@@ -45,6 +47,12 @@ export function useSort() {
       switch (algorithm) {
         case 'bubble':
           await bubbleSort(yieldStep, arr, 0);
+          break;
+        case 'selection':
+          await selectionSort(yieldStep, arr, 0);
+          break;
+        case 'insertion':
+          await insertionSort(yieldStep, arr, 0);
           break;
       }
 
