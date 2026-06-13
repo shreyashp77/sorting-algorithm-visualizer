@@ -109,7 +109,14 @@ export default function App() {
       <Controls
         isPlaying={isPlaying}
         isRunning={isRunning}
-        onPlay={play}
+        onPlay={() => {
+          const isSortDone = steps.length > 0 && currentStep >= steps.length - 1;
+          if (steps.length === 0 || isSortDone) {
+            runSort(algorithm, array);
+          } else {
+            play();
+          }
+        }}
         onPause={pause}
         onStepForward={stepForward}
         onStepBack={stepBack}
