@@ -7,6 +7,8 @@ interface ControlsProps {
   onStepBack: () => void;
   speed: number;
   onSpeedChange: (speed: number) => void;
+  soundEnabled: boolean;
+  onSoundToggle: () => void;
 }
 
 export default function Controls({
@@ -18,6 +20,8 @@ export default function Controls({
   onStepBack,
   speed,
   onSpeedChange,
+  soundEnabled,
+  onSoundToggle,
 }: ControlsProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center' }}>
@@ -48,6 +52,26 @@ export default function Controls({
           ⏭
         </button>
       </div>
+
+      {/* Sound toggle */}
+      <button
+        onClick={onSoundToggle}
+        disabled={isRunning}
+        style={{
+          padding: '6px 14px',
+          fontSize: '14px',
+          borderRadius: '6px',
+          border: 'none',
+          cursor: isRunning ? 'not-allowed' : 'pointer',
+          opacity: isRunning ? 0.5 : 1,
+          backgroundColor: soundEnabled ? '#6C5CE7' : '#34495E',
+          color: 'white',
+          transition: 'all 0.2s ease',
+        }}
+        title={soundEnabled ? 'Mute sound' : 'Enable sound'}
+      >
+        {soundEnabled ? '🔊 Sound On' : '🔇 Sound Off'}
+      </button>
 
       {/* Speed control */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '200px' }}>

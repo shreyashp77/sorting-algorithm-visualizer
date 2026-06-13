@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo } from 'react';
 import type { Algorithm, SortStep } from './types';
 import { useArray } from './hooks/useArray';
 import { useSort } from './hooks/useSort';
+import { useSoundEffect } from './hooks/useSoundEffect';
 import Visualizer from './components/Visualizer';
 import Controls from './components/Controls';
 import AlgorithmSelector from './components/AlgorithmSelector';
@@ -9,19 +10,43 @@ import ArrayGenerator from './components/ArrayGenerator';
 import Legend from './components/Legend';
 import StepInfo from './components/StepInfo';
 
-const getStepText = (arr: number[], step: SortStep): string => {
+const getStepText = (
+  algorithm: Algorithm,
+  arr: number[],
+  step: SortStep
+): string => {
+  const val = (i: number) => arr[i];
+
   switch (step.type) {
     case 'compare': {
       const [i, j] = step.indices;
-      return `Comparing ${arr[i]} and ${arr[j]}...`;
+      if (algorithm === 'bubble') {
+        return `🫧 Comparing ${val(i)} and ${val(j)} — neighbors checking in!`;
+      }
+      if (algorithm === 'selection') {
+        return `🔍 Checking if ${val(j)} is smaller than current minimum ${val(i)}...`;
+      }
+      return `🃏 Comparing ${val(i)} with the card in hand (${val(j)})...`;
     }
     case 'swap': {
-      return `${arr[step.indices[1]]} is smaller — let's swap them! 🔄`;
+      if (algorithm === 'bubble') {
+        return `🫧 ${val(step.indices[0])} > ${val(step.indices[1])} — swapping! 🔄`;
+      }
+      if (algorithm === 'selection') {
+        return `🔍 Found new minimum! Swapping ${val(step.indices[0])} with ${val(step.indices[1])} 🔄`;
+      }
+      return `🃏 Sliding ${val(step.indices[0])} right to make room 🔄`;
     }
     case 'sorted':
-      return `✅ ${arr[step.index]} is now in its final position!`;
+      if (algorithm === 'bubble') {
+        return `✅ ${val(step.index)} bubbled to its home! 🎈`;
+      }
+      if (algorithm === 'selection') {
+        return `✅ ${val(step.index)} is the smallest remaining — locked in place! 🔒`;
+      }
+      return `✅ ${val(step.index)} slid into its perfect spot! 🎯`;
     case 'done':
-      return '🎉 Sorting complete!';
+      return '🎉 Sorting complete! All numbers in order!';
   }
 };
 
@@ -42,6 +67,7 @@ export default function App() {
   } = useSort();
 
   const [algorithm, setAlgorithm] = useState<Algorithm>('bubble');
+  const [soundEnabled, setSoundEnabled] = useState(true);
 
   const handleAlgorithmChange = useCallback(
     (newAlgorithm: Algorithm) => {
@@ -69,6 +95,8 @@ export default function App() {
     [pause, updateSize]
   );
 
+  useSoundEffect(steps, currentStep, soundEnabled);
+
   const stepInfoText = useMemo(() => {
     if (currentStep < 0 || currentStep >= steps.length) {
       return 'Press Play to start! ▶️';
@@ -76,7 +104,7 @@ export default function App() {
     const step = steps[currentStep];
     // Use the array from the step for accurate value references
     const stepArray = step.array ?? array;
-    return getStepText(stepArray, step);
+    return getStepText(algorithm, stepArray, step);
   }, [currentStep, steps, array]);
 
   return (
@@ -122,6 +150,8 @@ export default function App() {
         onStepBack={stepBack}
         speed={speed}
         onSpeedChange={setSpeed}
+        soundEnabled={soundEnabled}
+        onSoundToggle={() => setSoundEnabled(prev => !prev)}
       />
 
       {/* Legend */}

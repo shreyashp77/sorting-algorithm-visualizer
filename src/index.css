@@ -49,3 +49,13 @@ button:hover:not(:disabled) {
 button:active:not(:disabled) {
   transform: scale(0.95);
 }
+
+@keyframes barBounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.12); }
+}
+
+@keyframes barGlow {
+  0%, 100% { box-shadow: 0 0 6px rgba(46, 204, 113, 0.4); }
+  50% { box-shadow: 0 0 18px rgba(46, 204, 113, 0.85); }
+}
