@@ -12,8 +12,8 @@ sorting-visualizer/
 │   ├── types/index.ts          # Shared types: Algorithm, SortStep (discriminated union)
 │   ├── algorithms/
 │   │   ├── bubbleSort.ts       # ✅ Implemented — async generator
-│   │   ├── selectionSort.ts    # ⬜ TODO
-│   │   └── insertionSort.ts    # ⬜ TODO
+│   │   ├── selectionSort.ts    # ✅ Implemented — async generator
+│   │   └── insertionSort.ts    # ✅ Implemented — async generator
 │   ├── hooks/
 │   │   ├── useSort.ts          # Sort orchestration: runSort(), play(), pause(), stepForward/Back(), auto-play loop
 │   │   └── useArray.ts         # Array state: generateArray(), regenerate(), updateSize()
@@ -105,7 +105,7 @@ npx vite                    # Dev server on localhost:5173
 
 ## Phase Status
 - ✅ **Phase 1**: Bubble Sort — fully functional with step-by-step controls, color-coded visualization
-- ⬜ **Phase 2**: Selection Sort + Insertion Sort implementations + algorithm switching
+- ✅ **Phase 2**: Selection Sort + Insertion Sort implementations + algorithm switching + kid-friendly explanations
 - ⬜ **Phase 3**: Animations (bounce/glow), sound effects, per-algorithm step descriptions
 - ⬜ **Phase 4** (optional): Quick Sort, Merge Sort, side-by-side speed comparison
 
