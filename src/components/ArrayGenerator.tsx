@@ -3,11 +3,12 @@ interface ArrayGeneratorProps {
   onSizeChange: (size: number) => void;
   onGenerate: () => void;
   disabled: boolean;
+  style?: React.CSSProperties;
 }
 
-export default function ArrayGenerator({ arraySize, onSizeChange, onGenerate, disabled }: ArrayGeneratorProps) {
+export default function ArrayGenerator({ arraySize, onSizeChange, onGenerate, disabled, style }: ArrayGeneratorProps) {
   return (
-    <div style={{ display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', ...style }}>
       <label style={{ color: '#ccc', fontSize: '14px' }}>
         Array Size: {arraySize}
         <input

@@ -125,6 +125,7 @@ export default function App() {
         onSizeChange={handleSizeChange}
         onGenerate={handleGenerate}
         disabled={isRunning}
+        style={{ marginTop: '16px' }}
       />
 
       {/* Visualization */}
